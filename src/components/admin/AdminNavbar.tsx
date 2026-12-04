@@ -1,0 +1,54 @@
+// src/components/admin/AdminNavbar.tsx
+'use client';
+import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
+import { Leaf, LogOut, Home } from 'lucide-react';
+import Link from 'next/link';
+
+export default function AdminNavbar() {
+  const router = useRouter();
+  const supabase = createClient();
+
+  async function handleSignOut() {
+    await supabase.auth.signOut();
+    router.replace('/admin/login');
+  }
+
+  return (
+    <header className="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        {/* Logo */}
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 gradient-badge-green rounded-lg flex items-center justify-center">
+            <Leaf className="w-4 h-4 text-white" />
+          </div>
+          <div>
+            <span className="font-display font-bold text-white text-sm">MakerSprout3D</span>
+            <span className="block text-xs text-gray-400">Admin Dashboard</span>
+          </div>
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-2">
+          <Link
+            href="/"
+            id="admin-view-site-btn"
+            target="_blank"
+            className="flex items-center gap-1.5 text-gray-400 hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+          >
+            <Home className="w-4 h-4" />
+            <span className="hidden sm:inline">View Site</span>
+          </Link>
+          <button
+            id="admin-sign-out-btn"
+            onClick={handleSignOut}
+            className="flex items-center gap-1.5 text-gray-400 hover:text-secondary-400 text-sm px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+            <span className="hidden sm:inline">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
