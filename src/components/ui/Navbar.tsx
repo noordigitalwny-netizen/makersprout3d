@@ -40,12 +40,12 @@ export default function Navbar() {
       }`}
     >
       <nav
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6"
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6"
         aria-label="Main"
       >
         <Link href="/" className="flex items-center gap-2" aria-label="MakerSprout3D home">
-          <SproutMark className="h-8 w-8" />
-          <span className="font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+          <SproutMark className="h-7 w-7 min-[380px]:h-8 min-[380px]:w-8" />
+          <span className="font-display text-base font-extrabold tracking-tight whitespace-nowrap text-ink min-[380px]:text-lg sm:text-xl">
             MakerSprout<span className="text-coral">3D</span>
           </span>
         </Link>
@@ -69,9 +69,9 @@ export default function Navbar() {
             href={ETSY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-sprout px-4 text-sm font-bold text-white transition-colors hover:bg-sprout-dark active:scale-[0.97]"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-sprout px-3 text-sm font-bold whitespace-nowrap min-[380px]:px-4 text-white transition-colors hover:bg-sprout-dark active:scale-[0.97]"
           >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <ShoppingBag className="hidden h-4 w-4 sm:block" aria-hidden="true" />
             <span>Etsy shop</span>
           </a>
           <button
