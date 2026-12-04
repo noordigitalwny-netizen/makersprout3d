@@ -33,6 +33,12 @@ CREATE TRIGGER update_products_updated_at
   FOR EACH ROW
   EXECUTE PROCEDURE update_updated_at_column();
 
+-- ─── 3b. Table privileges (newer Supabase projects don't grant these automatically) ──
+-- RLS below still decides which rows each role can actually read or change.
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.products TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.products TO authenticated;
+
 -- ─── 4. Row Level Security ─────────────────────────────────────────────
 ALTER TABLE products ENABLE ROW LEVEL SECURITY;
 
