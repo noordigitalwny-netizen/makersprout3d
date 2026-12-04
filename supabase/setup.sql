@@ -41,18 +41,20 @@ CREATE POLICY "Public can read products"
   ON products FOR SELECT
   USING (true);
 
--- Admin: full access when authenticated
+-- Admin: only the admin account (makersprout3d@gmail.com) can write.
+-- Change this email here if the admin account changes.
 CREATE POLICY "Admin can insert products"
   ON products FOR INSERT
-  WITH CHECK (auth.role() = 'authenticated');
+  WITH CHECK ((auth.jwt() ->> 'email') = 'makersprout3d@gmail.com');
 
 CREATE POLICY "Admin can update products"
   ON products FOR UPDATE
-  USING (auth.role() = 'authenticated');
+  USING ((auth.jwt() ->> 'email') = 'makersprout3d@gmail.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'makersprout3d@gmail.com');
 
 CREATE POLICY "Admin can delete products"
   ON products FOR DELETE
-  USING (auth.role() = 'authenticated');
+  USING ((auth.jwt() ->> 'email') = 'makersprout3d@gmail.com');
 
 -- ─── 5. Storage bucket for product images ────────────────────────────
 INSERT INTO storage.buckets (id, name, public)
@@ -64,14 +66,14 @@ CREATE POLICY "Public can view product images"
   ON storage.objects FOR SELECT
   USING (bucket_id = 'products');
 
--- Allow authenticated admins to upload/delete product images
+-- Only the admin account can upload/delete product images
 CREATE POLICY "Admin can upload product images"
   ON storage.objects FOR INSERT
-  WITH CHECK (bucket_id = 'products' AND auth.role() = 'authenticated');
+  WITH CHECK (bucket_id = 'products' AND (auth.jwt() ->> 'email') = 'makersprout3d@gmail.com');
 
 CREATE POLICY "Admin can delete product images"
   ON storage.objects FOR DELETE
-  USING (bucket_id = 'products' AND auth.role() = 'authenticated');
+  USING (bucket_id = 'products' AND (auth.jwt() ->> 'email') = 'makersprout3d@gmail.com');
 
 -- ─── 6. Seed sample products ──────────────────────────────────────────
 INSERT INTO products (name, description, price, category, image_url, is_featured, is_available, stock_quantity) VALUES
@@ -123,7 +125,7 @@ INSERT INTO products (name, description, price, category, image_url, is_featured
 
 -- ─── 7. Create admin user (do this via Supabase Auth dashboard) ───────
 -- Go to: Authentication > Users > Add User
--- Set email and a strong password for your admin account.
+-- Email: makersprout3d@gmail.com (must match the policies above), strong password.
 -- The middleware will protect /admin routes to authenticated users only.
 
 -- Done! Your MakerSprout3D database is ready.
