@@ -2,6 +2,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { CartProvider } from "@/components/cart/CartProvider";
+import CartSheet from "@/components/cart/CartSheet";
 
 // Self-hosted variable fonts (SIL OFL, see ./fonts/OFL-LICENSES.txt)
 const display = localFont({
@@ -81,7 +83,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="antialiased">
-        {children}
+        <CartProvider>
+          {children}
+          <CartSheet />
+        </CartProvider>
       </body>
     </html>
   );

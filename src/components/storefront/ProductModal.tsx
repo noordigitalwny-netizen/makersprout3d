@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { X, ShoppingBag, MessageCircle } from 'lucide-react';
+import { useCart } from '@/components/cart/CartProvider';
 import type { Product } from '@/types/database';
 import { productImage } from '@/lib/productImage';
 
@@ -19,6 +20,7 @@ const categoryLabel: Record<string, string> = {
 
 export default function ProductModal({ product, onClose }: ProductModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const cart = useCart();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -40,9 +42,21 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
     if (e.target === e.currentTarget) dialogRef.current?.close();
   };
 
-  const etsyUrl = product
-    ? `https://www.etsy.com/shop/MakerSprout3D?search_query=${encodeURIComponent(product.name)}`
-    : '#';
+  const inCart = product ? cart.items.find((i) => i.id === product.id)?.qty ?? 0 : 0;
+  const canBuy = !!product && product.is_available && product.stock_quantity > 0;
+
+  function addToCart() {
+    if (!product) return;
+    cart.add({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: productImage(product),
+      stock: product.stock_quantity,
+    });
+    dialogRef.current?.close();
+    cart.open();
+  }
 
   return (
     <dialog
@@ -117,15 +131,15 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               <span className="hidden sm:inline">Message us</span>
             </a>
-            <a
-              href={etsyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-sprout px-5 font-bold text-white hover:bg-sprout-dark active:scale-[0.98]"
+            <button
+              type="button"
+              onClick={addToCart}
+              disabled={!canBuy || inCart >= product.stock_quantity}
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-sprout px-5 font-bold text-white hover:bg-sprout-dark active:scale-[0.98] disabled:bg-line disabled:text-ink-soft"
             >
               <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-              {product.is_available ? 'Buy on Etsy' : 'See it on Etsy'}
-            </a>
+              {!canBuy ? 'Sold out' : inCart >= product.stock_quantity ? 'All in your cart' : 'Add to cart'}
+            </button>
           </div>
         </div>
       )}

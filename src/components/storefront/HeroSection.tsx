@@ -1,8 +1,6 @@
 // src/components/storefront/HeroSection.tsx
 import Image from 'next/image';
-import { ShoppingBag } from 'lucide-react';
-
-const ETSY_URL = 'https://www.etsy.com/shop/MakerSprout3D';
+import { MessageCircle } from 'lucide-react';
 
 export default function HeroSection() {
   return (
@@ -18,7 +16,7 @@ export default function HeroSection() {
 
           <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
             Toys, home décor and tabletop game pieces, 3D printed and checked by hand.
-            Browse them here, then order on Etsy.
+            Order here and we’ll ship it, or pick it up locally.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -29,13 +27,13 @@ export default function HeroSection() {
               Browse the shop
             </a>
             <a
-              href={ETSY_URL}
+              href="https://www.facebook.com/MakerSprout3D"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-bed active:scale-[0.98]"
             >
-              <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-              Order on Etsy
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              Ask about custom orders
             </a>
           </div>
         </div>

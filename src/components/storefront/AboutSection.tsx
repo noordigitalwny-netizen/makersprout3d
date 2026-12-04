@@ -20,7 +20,7 @@ const points = [
   {
     icon: Sparkles,
     title: 'Custom orders',
-    text: 'Want a different color, size or something new? Message us on Facebook or Etsy.',
+    text: 'Want a different color, size or something new? Message us on Facebook or Instagram.',
   },
 ];
 

@@ -1,5 +1,5 @@
 // src/components/ui/Footer.tsx
-import { Mail, ShoppingBag } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import Image from 'next/image';
 
 function FacebookIcon({ className }: { className?: string }) {
@@ -18,14 +18,9 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-function EtsyIcon({ className }: { className?: string }) {
-  return <ShoppingBag className={className} aria-hidden="true" />;
-}
-
 const footerSocialLinks = [
   { href: 'https://www.facebook.com/MakerSprout3D', icon: <FacebookIcon className="w-5 h-5" />, label: 'Facebook', id: 'footer-facebook' },
   { href: 'https://www.instagram.com/MakerSprout3D', icon: <InstagramIcon className="w-5 h-5" />, label: 'Instagram', id: 'footer-instagram' },
-  { href: 'https://www.etsy.com/shop/MakerSprout3D', icon: <EtsyIcon className="w-5 h-5" />, label: 'Etsy', id: 'footer-etsy' },
 ];
 
 export default function Footer() {
@@ -83,12 +78,6 @@ export default function Footer() {
           <div>
             <h3 className="font-display text-base font-bold">Get in touch</h3>
             <ul className="mt-2">
-              <li>
-                <a href="https://www.etsy.com/shop/MakerSprout3D" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  <EtsyIcon className="h-4 w-4" />
-                  Order on Etsy
-                </a>
-              </li>
               <li>
                 <a href="https://www.facebook.com/MakerSprout3D" target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <FacebookIcon className="h-4 w-4" />

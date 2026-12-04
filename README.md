@@ -64,7 +64,7 @@ src/
 │   ├── ui/
 │   │   ├── Navbar.tsx      # Glassmorphic responsive navbar
 │   │   ├── Footer.tsx      # Footer with social links
-│   │   └── SocialBar.tsx   # Floating Facebook/Instagram/Etsy bar
+│   │   └── SocialBar.tsx   # Floating Facebook/Instagram bar (desktop)
 │   ├── storefront/
 │   │   ├── HeroSection.tsx # Animated hero with product showcase
 │   │   ├── ProductGrid.tsx # Category product grid
@@ -102,34 +102,35 @@ Access at `/admin` — protected by Supabase Auth middleware.
 
 ## ☁️ Deploying to Vercel
 
-1. Push to GitHub
-2. Import your repo at [vercel.com/new](https://vercel.com/new)
-3. Add all environment variables from `.env.local.example` in Vercel's dashboard
-4. Deploy!
+1. Push to GitHub and import the repo at [vercel.com/new](https://vercel.com/new)
+2. Add every variable from `.env.local.example` under Project → Settings → Environment Variables
+3. Deploy
 
-Vercel auto-detects Next.js — no extra configuration needed beyond `vercel.json`.
+## 🗄️ Database setup (Supabase SQL editor)
 
----
+Run these once, in order:
 
-## 🎨 Design System
+1. `supabase/setup.sql` — products table, photo bucket, admin-only write rules, sample products
+2. `supabase/orders.sql` — orders table and the stock function used after payment
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| Primary | `#22c55e` (green-500) | Buttons, badges, CTAs |
-| Secondary | `#f94b4b` (coral-500) | Highlights, sale tags |
-| Surface | `#f8fafc` | Page background |
-| Glass | `rgba(255,255,255,0.85)` | Navbar, cards on hero |
+The admin account is `makersprout3d@gmail.com`; the rules in both files use that email.
+Create it under Authentication → Users → Add user.
 
----
+## 🛒 Checkout (Stripe)
 
-## 📱 Social Media Integration
+- The cart lives in the shopper's browser. Checkout runs on Stripe's hosted page.
+- `/api/checkout` re-prices every item from the database and checks stock.
+- Shipping: US only, $5.99 flat, free from $50, or free local pickup.
+  Change these in `src/lib/shop.ts`.
+- `/api/stripe/webhook` saves paid orders and lowers stock. In Stripe, add a webhook
+  endpoint for `https://YOUR_DOMAIN/api/stripe/webhook` with the events
+  `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+- Orders appear in the admin under **Orders**.
 
-Update your real social links in `.env.local`:
-- `NEXT_PUBLIC_FACEBOOK_URL` — Facebook page
-- `NEXT_PUBLIC_INSTAGRAM_URL` — Instagram profile
-- `NEXT_PUBLIC_ETSY_URL` — Etsy shop
+## 🖼️ Product photos
 
-These appear in the floating social bar, navbar, and footer.
+In the admin, edit a product and tap **Upload photo**. Photos are resized in the
+browser and stored in the Supabase `products` bucket.
 
 ---
 

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import Image from 'next/image';
+import { useCart } from '@/components/cart/CartProvider';
 
 const sectionLinks = [
   { href: '#toys', label: 'Toys' },
@@ -12,9 +13,9 @@ const sectionLinks = [
   { href: '#about', label: 'How we make them' },
 ];
 
-const ETSY_URL = 'https://www.etsy.com/shop/MakerSprout3D';
 
 export default function Navbar() {
+  const cart = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -73,16 +74,20 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-1.5">
-          <a
-            href={ETSY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-sprout px-3 text-sm font-bold whitespace-nowrap min-[380px]:px-4 text-white transition-colors hover:bg-sprout-dark active:scale-[0.97]"
+          <button
+            type="button"
+            onClick={cart.open}
+            className="relative inline-flex h-10 items-center gap-2 rounded-full bg-sprout px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-sprout-dark active:scale-[0.97] min-[380px]:px-4"
+            aria-label={`Open cart, ${cart.count} ${cart.count === 1 ? 'item' : 'items'}`}
           >
-            <ShoppingBag className="hidden h-4 w-4 sm:block" aria-hidden="true" />
-            <span className="min-[380px]:hidden">Etsy</span>
-            <span className="hidden min-[380px]:inline">Etsy shop</span>
-          </a>
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden min-[380px]:inline">Cart</span>
+            {cart.count > 0 && (
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-xs font-extrabold text-sprout tabular-nums">
+                {cart.count}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-bed md:hidden"

@@ -1,6 +1,6 @@
 // src/components/admin/AdminNavbar.tsx
 'use client';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import Image from 'next/image';
 import { LogOut, Home } from 'lucide-react';
@@ -8,6 +8,7 @@ import Link from 'next/link';
 
 export default function AdminNavbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const supabase = createClient();
 
   async function handleSignOut() {
@@ -23,11 +24,30 @@ export default function AdminNavbar() {
           <div className="w-9 h-9 bg-white rounded-lg flex items-center justify-center">
             <Image src="/logo-mark.png" alt="" width={256} height={256} className="w-8 h-8" />
           </div>
-          <div>
+          <div className="hidden sm:block">
             <span className="font-display font-bold text-white text-sm">MakerSprout3D</span>
             <span className="block text-xs text-gray-400">Admin Dashboard</span>
           </div>
         </div>
+
+        {/* Sections */}
+        <nav className="flex items-center gap-1 rounded-xl bg-gray-800 p-1" aria-label="Admin sections">
+          {[
+            { href: '/admin', label: 'Products' },
+            { href: '/admin/orders', label: 'Orders' },
+          ].map((tab) => (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              aria-current={pathname === tab.href ? 'page' : undefined}
+              className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
+                pathname === tab.href ? 'bg-gray-950 text-white' : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </nav>
 
         {/* Actions */}
         <div className="flex items-center gap-2">

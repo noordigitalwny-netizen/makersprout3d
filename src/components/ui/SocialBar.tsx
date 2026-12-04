@@ -1,6 +1,5 @@
 // src/components/ui/SocialBar.tsx
 'use client';
-import { ShoppingBag } from 'lucide-react';
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -18,10 +17,6 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-function EtsyIcon({ className }: { className?: string }) {
-  return <ShoppingBag className={className} aria-hidden="true" />;
-}
-
 export default function SocialBar() {
   const socialLinks = [
     {
@@ -37,13 +32,6 @@ export default function SocialBar() {
       label: 'Follow us on Instagram',
       icon: <InstagramIcon className="w-5 h-5" />,
       bgClass: 'bg-gradient-to-br from-[#f09433] via-[#e6683c] to-[#bc1888] hover:opacity-90',
-    },
-    {
-      id: 'etsy-link',
-      href: 'https://www.etsy.com/shop/MakerSprout3D',
-      label: 'Shop on Etsy',
-      icon: <EtsyIcon className="w-5 h-5" />,
-      bgClass: 'bg-[#F56400] hover:bg-[#d95600]',
     },
   ];
 
