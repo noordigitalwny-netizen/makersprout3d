@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { Leaf, Eye, EyeOff, LogIn, AlertCircle } from 'lucide-react';
+import Image from 'next/image';
+import { Eye, EyeOff, LogIn, AlertCircle } from 'lucide-react';
 
 export default function AdminLoginForm() {
   const router = useRouter();
@@ -48,8 +49,8 @@ export default function AdminLoginForm() {
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
           {/* Header */}
           <div className="gradient-badge-green p-8 text-center">
-            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Leaf className="w-8 h-8 text-white" />
+            <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+              <Image src="/logo-mark.png" alt="" width={256} height={256} className="w-16 h-16" />
             </div>
             <h1 className="text-2xl font-extrabold text-white">
               Admin Portal

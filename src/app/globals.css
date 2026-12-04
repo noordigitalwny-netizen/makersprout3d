@@ -13,10 +13,12 @@
   --color-sprout: #178a4a;       /* primary green, AA on white */
   --color-sprout-dark: #0f6b38;
   --color-sprout-soft: #dff0e3;
-  --color-coral: #ff6a55;        /* filament coral accent */
+  --color-coral: #f57b70;        /* logo coral */
   --color-coral-soft: #ffe4df;
   --color-coral-ink: #b3361f;    /* coral for small text, AA on white */
   --color-butter: #ffd45c;
+  --color-leaf: #a5d196;         /* logo soft green */
+  --color-leaf-deep: #5f9f52;    /* logo green, dark enough for the wordmark */
   --color-ink: #17241c;          /* text */
   --color-ink-soft: #4b5a50;     /* secondary text */
   --color-bed: #eef4ec;          /* "print bed" section background */
@@ -104,7 +106,7 @@
 .extruded {
   color: var(--color-ink);
   text-shadow:
-    2px 2px 0 var(--color-butter),
+    2px 2px 0 var(--color-leaf),
     4px 4px 0 var(--color-coral);
 }
 

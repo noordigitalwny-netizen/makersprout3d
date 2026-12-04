@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, ShoppingBag } from 'lucide-react';
-import SproutMark from './SproutMark';
+import Image from 'next/image';
 
 const sectionLinks = [
   { href: '#toys', label: 'Toys' },
@@ -43,10 +43,18 @@ export default function Navbar() {
         className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6"
         aria-label="Main"
       >
-        <Link href="/" className="flex items-center gap-2" aria-label="MakerSprout3D home">
-          <SproutMark className="h-7 w-7 min-[380px]:h-8 min-[380px]:w-8" />
-          <span className="font-display text-base font-extrabold tracking-tight whitespace-nowrap text-ink min-[380px]:text-lg sm:text-xl">
-            MakerSprout<span className="text-coral">3D</span>
+        <Link href="/" className="flex items-center gap-1.5" aria-label="MakerSprout3D home">
+          <Image
+            src="/logo-mark.png"
+            alt=""
+            width={256}
+            height={256}
+            priority
+            className="h-10 w-10 min-[380px]:h-11 min-[380px]:w-11 sm:h-12 sm:w-12"
+          />
+          <span className="font-display text-base font-extrabold tracking-tight whitespace-nowrap min-[380px]:text-lg sm:text-xl">
+            <span className="text-leaf-deep">Maker</span>
+            <span className="text-coral">Sprout3D</span>
           </span>
         </Link>
 
@@ -72,7 +80,8 @@ export default function Navbar() {
             className="inline-flex h-10 items-center gap-2 rounded-full bg-sprout px-3 text-sm font-bold whitespace-nowrap min-[380px]:px-4 text-white transition-colors hover:bg-sprout-dark active:scale-[0.97]"
           >
             <ShoppingBag className="hidden h-4 w-4 sm:block" aria-hidden="true" />
-            <span>Etsy shop</span>
+            <span className="min-[380px]:hidden">Etsy</span>
+            <span className="hidden min-[380px]:inline">Etsy shop</span>
           </a>
           <button
             type="button"

@@ -2,7 +2,8 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { Leaf, LogOut, Home } from 'lucide-react';
+import Image from 'next/image';
+import { LogOut, Home } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminNavbar() {
@@ -19,8 +20,8 @@ export default function AdminNavbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 gradient-badge-green rounded-lg flex items-center justify-center">
-            <Leaf className="w-4 h-4 text-white" />
+          <div className="w-9 h-9 bg-white rounded-lg flex items-center justify-center">
+            <Image src="/logo-mark.png" alt="" width={256} height={256} className="w-8 h-8" />
           </div>
           <div>
             <span className="font-display font-bold text-white text-sm">MakerSprout3D</span>

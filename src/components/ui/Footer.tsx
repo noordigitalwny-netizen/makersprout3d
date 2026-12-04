@@ -1,6 +1,6 @@
 // src/components/ui/Footer.tsx
 import { Mail, ShoppingBag } from 'lucide-react';
-import SproutMark from './SproutMark';
+import Image from 'next/image';
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -30,19 +30,20 @@ const footerSocialLinks = [
 
 export default function Footer() {
   const linkClass =
-    'inline-flex min-h-11 items-center gap-2.5 text-[0.95rem] text-white/75 transition-colors hover:text-white';
+    'inline-flex min-h-11 items-center gap-2.5 text-[0.95rem] text-ink-soft transition-colors hover:text-sprout';
   return (
-    <footer className="bg-ink pt-12 pb-8 text-white">
+    <footer className="border-t border-line bg-bed pt-12 pb-8 text-ink">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2">
-              <SproutMark className="h-8 w-8" />
-              <span className="font-display text-xl font-extrabold">
-                MakerSprout<span className="text-coral">3D</span>
-              </span>
-            </div>
-            <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-white/70">
+            <Image
+              src="/logo.png"
+              alt="MakerSprout3D"
+              width={569}
+              height={423}
+              className="h-auto w-36 sm:w-40"
+            />
+            <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-ink-soft">
               3D printed toys, décor and game pieces, printed layer by layer.
             </p>
             <div className="mt-5 flex gap-2">
@@ -54,7 +55,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-sprout"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-card transition-colors hover:bg-sprout hover:text-white"
                 >
                   {social.icon}
                 </a>
@@ -110,7 +111,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-white/15 pt-6 text-sm text-white/55">
+        <p className="mt-10 border-t border-line pt-6 text-sm text-ink-soft">
           © {new Date().getFullYear()} MakerSprout3D
         </p>
       </div>
