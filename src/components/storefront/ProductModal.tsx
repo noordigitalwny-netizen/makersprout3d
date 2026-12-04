@@ -6,6 +6,7 @@ import { X, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCart } from '@/components/cart/CartProvider';
 import type { Product } from '@/types/database';
 import { productImage } from '@/lib/productImage';
+import { SOCIAL } from '@/lib/shop';
 
 interface ProductModalProps {
   product: Product | null;
@@ -122,7 +123,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
           {/* Actions stay visible at the bottom of the sheet */}
           <div className="flex gap-3 border-t border-line bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-5">
             <a
-              href="https://www.facebook.com/MakerSprout3D"
+              href={SOCIAL.facebook}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-ink px-4 font-bold text-ink hover:bg-bed"

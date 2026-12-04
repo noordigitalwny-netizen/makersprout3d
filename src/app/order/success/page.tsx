@@ -6,7 +6,7 @@ import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 import ClearCartOnMount from '@/components/cart/ClearCartOnMount';
 import { getStripe } from '@/lib/stripe';
-import { formatMoney } from '@/lib/shop';
+import { formatMoney, SOCIAL } from '@/lib/shop';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Order confirmed', robots: { index: false } };
@@ -79,7 +79,7 @@ export default async function OrderSuccessPage({
             Keep shopping
           </Link>
           <a
-            href="https://www.facebook.com/MakerSprout3D"
+            href={SOCIAL.facebook}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center justify-center rounded-full border-2 border-ink px-6 font-bold text-ink hover:bg-bed"

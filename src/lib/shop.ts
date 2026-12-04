@@ -9,7 +9,13 @@ export const SHOP = {
   freeShippingMinCents: 5000, // free standard shipping at or above this subtotal
   shippingEstimateDays: { min: 3, max: 7 },
   maxQtyPerItem: 10,
-  contactUrl: 'https://www.facebook.com/MakerSprout3D',
+} as const;
+
+// Official social accounts. Change them here and every link on the site updates.
+export const SOCIAL = {
+  facebook: 'https://www.facebook.com/people/MakerSprout3D/61597270408348/',
+  instagram: 'https://www.instagram.com/makersprout3d/',
+  instagramHandle: '@makersprout3d',
 } as const;
 
 export type Fulfillment = 'ship' | 'pickup';

@@ -4,6 +4,17 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartSheet from "@/components/cart/CartSheet";
+import { SOCIAL } from "@/lib/shop";
+
+// Tells search engines which social accounts belong to this shop
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "MakerSprout3D",
+  url: "https://makersprout3d.vercel.app",
+  logo: "https://makersprout3d.vercel.app/logo.png",
+  sameAs: [SOCIAL.facebook, SOCIAL.instagram],
+};
 
 // Self-hosted variable fonts (SIL OFL, see ./fonts/OFL-LICENSES.txt)
 const display = localFont({
@@ -83,6 +94,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <CartProvider>
           {children}
           <CartSheet />

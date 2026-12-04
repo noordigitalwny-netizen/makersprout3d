@@ -1,5 +1,6 @@
 // src/components/ui/SocialBar.tsx
 'use client';
+import { SOCIAL } from '@/lib/shop';
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -21,14 +22,14 @@ export default function SocialBar() {
   const socialLinks = [
     {
       id: 'facebook-link',
-      href: 'https://www.facebook.com/MakerSprout3D',
+      href: SOCIAL.facebook,
       label: 'Follow us on Facebook',
       icon: <FacebookIcon className="w-5 h-5" />,
       bgClass: 'bg-[#1877F2] hover:bg-[#0d65d9]',
     },
     {
       id: 'instagram-link',
-      href: 'https://www.instagram.com/MakerSprout3D',
+      href: SOCIAL.instagram,
       label: 'Follow us on Instagram',
       icon: <InstagramIcon className="w-5 h-5" />,
       bgClass: 'bg-gradient-to-br from-[#f09433] via-[#e6683c] to-[#bc1888] hover:opacity-90',

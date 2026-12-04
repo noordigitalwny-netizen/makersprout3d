@@ -1,6 +1,7 @@
 // src/components/storefront/HeroSection.tsx
 import Image from 'next/image';
 import { MessageCircle } from 'lucide-react';
+import { SOCIAL } from '@/lib/shop';
 
 export default function HeroSection() {
   return (
@@ -27,7 +28,7 @@ export default function HeroSection() {
               Browse the shop
             </a>
             <a
-              href="https://www.facebook.com/MakerSprout3D"
+              href={SOCIAL.facebook}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-bed active:scale-[0.98]"

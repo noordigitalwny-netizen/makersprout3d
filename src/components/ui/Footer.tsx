@@ -1,6 +1,7 @@
 // src/components/ui/Footer.tsx
 import { Mail } from 'lucide-react';
 import Image from 'next/image';
+import { SOCIAL } from '@/lib/shop';
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -19,8 +20,8 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 const footerSocialLinks = [
-  { href: 'https://www.facebook.com/MakerSprout3D', icon: <FacebookIcon className="w-5 h-5" />, label: 'Facebook', id: 'footer-facebook' },
-  { href: 'https://www.instagram.com/MakerSprout3D', icon: <InstagramIcon className="w-5 h-5" />, label: 'Instagram', id: 'footer-instagram' },
+  { href: SOCIAL.facebook, icon: <FacebookIcon className="w-5 h-5" />, label: 'Facebook', id: 'footer-facebook' },
+  { href: SOCIAL.instagram, icon: <InstagramIcon className="w-5 h-5" />, label: 'Instagram', id: 'footer-instagram' },
 ];
 
 export default function Footer() {
@@ -79,15 +80,15 @@ export default function Footer() {
             <h3 className="font-display text-base font-bold">Get in touch</h3>
             <ul className="mt-2">
               <li>
-                <a href="https://www.facebook.com/MakerSprout3D" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <FacebookIcon className="h-4 w-4" />
                   Message on Facebook
                 </a>
               </li>
               <li>
-                <a href="https://www.instagram.com/MakerSprout3D" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <InstagramIcon className="h-4 w-4" />
-                  DM on Instagram
+                  {SOCIAL.instagramHandle} on Instagram
                 </a>
               </li>
               <li>
