@@ -2,6 +2,7 @@
 'use client';
 import { useState } from 'react';
 import { X, Save, Loader } from 'lucide-react';
+import PhotoUpload from './PhotoUpload';
 import type { Product, ProductCategory, ProductInsert, ProductUpdate } from '@/types/database';
 
 interface ProductFormProps {
@@ -145,35 +146,42 @@ export default function ProductForm({ product, onSave, onCancel, loading }: Prod
         </div>
       </div>
 
-      {/* Image URL & Stock row */}
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="product-image-url" className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1.5">
-            Image URL
-          </label>
+      {/* Photo */}
+      <div>
+        <span className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1.5">
+          Photo
+        </span>
+        <PhotoUpload value={form.image_url} onChange={(url) => setField('image_url', url)} />
+        <details className="mt-2">
+          <summary className="cursor-pointer text-xs text-gray-500 hover:text-gray-300">
+            Or paste a photo link instead
+          </summary>
           <input
             id="product-image-url"
             type="url"
             value={form.image_url}
             onChange={(e) => setField('image_url', e.target.value)}
             placeholder="https://..."
-            className={inputClass('image_url')}
+            aria-label="Photo link"
+            className={`${inputClass('image_url')} mt-2`}
           />
-        </div>
-        <div>
-          <label htmlFor="product-stock" className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1.5">
-            Stock Qty
-          </label>
-          <input
-            id="product-stock"
-            type="number"
-            min="0"
-            value={form.stock_quantity}
-            onChange={(e) => setField('stock_quantity', e.target.value)}
-            className={inputClass('stock_quantity')}
-          />
-          {errors.stock_quantity && <p className="text-secondary-400 text-xs mt-1">{errors.stock_quantity}</p>}
-        </div>
+        </details>
+      </div>
+
+      {/* Stock */}
+      <div className="max-w-[50%] pr-2">
+        <label htmlFor="product-stock" className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1.5">
+          Stock Qty
+        </label>
+        <input
+          id="product-stock"
+          type="number"
+          min="0"
+          value={form.stock_quantity}
+          onChange={(e) => setField('stock_quantity', e.target.value)}
+          className={inputClass('stock_quantity')}
+        />
+        {errors.stock_quantity && <p className="text-secondary-400 text-xs mt-1">{errors.stock_quantity}</p>}
       </div>
 
       {/* Toggles */}
