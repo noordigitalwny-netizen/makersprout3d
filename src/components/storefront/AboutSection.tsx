@@ -1,69 +1,51 @@
 // src/components/storefront/AboutSection.tsx
-import { Leaf, Zap, Heart, Package } from 'lucide-react';
+import { Leaf, Ruler, PackageCheck, Sparkles } from 'lucide-react';
 
-const features = [
+const points = [
   {
-    icon: <Leaf className="w-6 h-6" />,
-    title: 'Eco-Friendly Filaments',
-    description: 'We use PLA+ and recycled PETG — biodegradable, non-toxic, and safe for all ages.',
-    color: 'text-primary-600 bg-primary-100',
+    icon: Leaf,
+    title: 'Plant-based filament',
+    text: 'Most pieces are printed in PLA+, made from plants, or recycled PETG. Non-toxic and safe for all ages.',
   },
   {
-    icon: <Zap className="w-6 h-6" />,
-    title: 'Precision Printing',
-    description: 'High-resolution 0.1mm layer prints for crisp details on every single piece.',
-    color: 'text-amber-600 bg-amber-100',
+    icon: Ruler,
+    title: 'Fine 0.1 mm layers',
+    text: 'Thin layers keep the details crisp, from castle bricks to dragon scales.',
   },
   {
-    icon: <Heart className="w-6 h-6" />,
-    title: 'Made With Love',
-    description: 'Every item is quality-checked and packed with care before shipping.',
-    color: 'text-secondary-600 bg-secondary-100',
+    icon: PackageCheck,
+    title: 'Checked before it ships',
+    text: 'Every item is looked over, cleaned up and packed by hand.',
   },
   {
-    icon: <Package className="w-6 h-6" />,
-    title: 'Custom Orders',
-    description: 'Want something unique? We offer custom designs — just reach out on Facebook or Etsy!',
-    color: 'text-purple-600 bg-purple-100',
+    icon: Sparkles,
+    title: 'Custom orders',
+    text: 'Want a different color, size or something new? Message us on Facebook or Etsy.',
   },
 ];
 
 export default function AboutSection() {
   return (
-    <section
-      id="about"
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-white"
-      aria-labelledby="about-heading"
-    >
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2
-            id="about-heading"
-            className="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4"
-          >
-            Why Choose <span className="text-primary-500">MakerSprout</span>
-            <span className="text-secondary-500">3D</span>?
-          </h2>
-          <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-            We're passionate makers who believe great design and quality materials
-            can bring joy to everyday life — one layer at a time.
-          </p>
-        </div>
+    <section id="about" className="bg-white py-14 sm:py-20" aria-labelledby="about-heading">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 id="about-heading" className="max-w-xl font-display text-3xl font-extrabold text-ink sm:text-4xl">
+          How we make them
+        </h2>
+        <p className="mt-2 max-w-xl text-ink-soft">
+          A small print shop that cares about the details, one layer at a time.
+        </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="flex flex-col items-center text-center p-6 rounded-3xl border border-gray-100 shadow-card hover:shadow-card-hover transition-shadow bg-surface-subtle"
-            >
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 ${feature.color}`}>
-                {feature.icon}
+        <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          {points.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex gap-4 border-t-2 border-ink pt-4 lg:flex-col lg:gap-3">
+              <Icon className="mt-0.5 h-6 w-6 shrink-0 text-sprout" aria-hidden="true" />
+              <div>
+                <h3 className="text-lg font-bold text-ink">{title}</h3>
+                <p className="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{text}</p>
               </div>
-              <h3 className="font-display font-bold text-gray-900 mb-2">{feature.title}</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">{feature.description}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

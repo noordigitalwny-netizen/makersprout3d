@@ -1,6 +1,6 @@
 // src/components/ui/Footer.tsx
-import Link from 'next/link';
-import { Leaf, Mail } from 'lucide-react';
+import { Mail, ShoppingBag } from 'lucide-react';
+import SproutMark from './SproutMark';
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -19,11 +19,7 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 function EtsyIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M9.44 4.07c0-.4.05-.87.17-1.38.12-.5.35-.97.68-1.38.33-.42.78-.77 1.34-1.05.56-.28 1.24-.4 2.04-.4h2.24v2.52h-1.68c-.28 0-.5.05-.64.14-.13.1-.2.28-.2.56v1.62h2.52l-.36 2.52h-2.16V17H10.8V7.12H9.44V4.07zM5.16 17V7.12H1.64V4.6h3.52V2.04C5.16.8 5.56 0 6.37 0H9.2v2.52H7.36c-.24 0-.42.06-.52.17-.1.12-.15.28-.15.5V4.6h2.52L8.85 7.12H6.68V17H5.16z" />
-    </svg>
-  );
+  return <ShoppingBag className={className} aria-hidden="true" />;
 }
 
 const footerSocialLinks = [
@@ -33,57 +29,49 @@ const footerSocialLinks = [
 ];
 
 export default function Footer() {
+  const linkClass =
+    'inline-flex min-h-11 items-center gap-2.5 text-[0.95rem] text-white/75 transition-colors hover:text-white';
   return (
-    <footer className="bg-gray-900 text-gray-300 pt-16 pb-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-xl gradient-badge-green flex items-center justify-center">
-                <Leaf className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-display text-xl font-bold text-white">
-                Maker<span className="text-primary-400">Sprout</span>
-                <span className="text-secondary-400">3D</span>
+    <footer className="bg-ink pt-12 pb-8 text-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+          <div>
+            <div className="flex items-center gap-2">
+              <SproutMark className="h-8 w-8" />
+              <span className="font-display text-xl font-extrabold">
+                MakerSprout<span className="text-coral">3D</span>
               </span>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
-              Handcrafted 3D printed toys, décor, and entertainment — bringing
-              imagination to life one layer at a time.
+            <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-white/70">
+              3D printed toys, décor and game pieces, printed layer by layer.
             </p>
-            <div className="flex items-center gap-3 mt-6">
+            <div className="mt-5 flex gap-2">
               {footerSocialLinks.map((social) => (
-                <Link
+                <a
                   key={social.id}
                   id={social.id}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-xl flex items-center justify-center transition-all hover:scale-110"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-sprout"
                 >
                   {social.icon}
-                </Link>
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Categories */}
           <div>
-            <h3 className="font-semibold text-white mb-4">Shop</h3>
-            <ul className="space-y-2.5">
+            <h3 className="font-display text-base font-bold">Shop</h3>
+            <ul className="mt-2">
               {[
-                { label: 'Toys', href: '#toys' },
-                { label: 'Decor', href: '#decor' },
-                { label: 'Entertainment', href: '#entertainment' },
-                { label: 'Featured', href: '#toys' },
+                { label: 'Toys & figures', href: '#toys' },
+                { label: 'Home décor', href: '#decor' },
+                { label: 'Tabletop & games', href: '#entertainment' },
               ].map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-primary-400 transition-colors"
-                  >
+                  <a href={link.href} className={linkClass}>
                     {link.label}
                   </a>
                 </li>
@@ -91,49 +79,30 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h3 className="font-semibold text-white mb-4">Contact</h3>
-            <ul className="space-y-2.5">
+            <h3 className="font-display text-base font-bold">Get in touch</h3>
+            <ul className="mt-2">
               <li>
-                <a
-                  href="https://www.etsy.com/shop/MakerSprout3D"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-primary-400 transition-colors"
-                >
-                  <EtsyIcon className="w-4 h-4" />
+                <a href="https://www.etsy.com/shop/MakerSprout3D" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <EtsyIcon className="h-4 w-4" />
                   Order on Etsy
                 </a>
               </li>
               <li>
-                <a
-                  href="https://www.facebook.com/MakerSprout3D"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-primary-400 transition-colors"
-                >
-                  <FacebookIcon className="w-4 h-4" />
+                <a href="https://www.facebook.com/MakerSprout3D" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <FacebookIcon className="h-4 w-4" />
                   Message on Facebook
                 </a>
               </li>
               <li>
-                <a
-                  href="https://www.instagram.com/MakerSprout3D"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-primary-400 transition-colors"
-                >
-                  <InstagramIcon className="w-4 h-4" />
+                <a href="https://www.instagram.com/MakerSprout3D" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <InstagramIcon className="h-4 w-4" />
                   DM on Instagram
                 </a>
               </li>
               <li>
-                <a
-                  href="mailto:hello@makersprout3d.com"
-                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-primary-400 transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
+                <a href="mailto:hello@makersprout3d.com" className={linkClass}>
+                  <Mail className="h-4 w-4" />
                   hello@makersprout3d.com
                 </a>
               </li>
@@ -141,14 +110,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-500">
-            © {new Date().getFullYear()} MakerSprout3D. All rights reserved.
-          </p>
-          <p className="text-xs text-gray-600">
-            Made with ♥ and filament
-          </p>
-        </div>
+        <p className="mt-10 border-t border-white/15 pt-6 text-sm text-white/55">
+          © {new Date().getFullYear()} MakerSprout3D
+        </p>
       </div>
     </footer>
   );

@@ -1,5 +1,6 @@
 // src/components/ui/SocialBar.tsx
 'use client';
+import { ShoppingBag } from 'lucide-react';
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -18,11 +19,7 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 function EtsyIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M9.44 4.07c0-.4.05-.87.17-1.38.12-.5.35-.97.68-1.38.33-.42.78-.77 1.34-1.05.56-.28 1.24-.4 2.04-.4h2.24v2.52h-1.68c-.28 0-.5.05-.64.14-.13.1-.2.28-.2.56v1.62h2.52l-.36 2.52h-2.16V17H10.8V7.12H9.44V4.07zM5.16 17V7.12H1.64V4.6h3.52V2.04C5.16.8 5.56 0 6.37 0H9.2v2.52H7.36c-.24 0-.42.06-.52.17-.1.12-.15.28-.15.5V4.6h2.52L8.85 7.12H6.68V17H5.16z" />
-    </svg>
-  );
+  return <ShoppingBag className={className} aria-hidden="true" />;
 }
 
 export default function SocialBar() {
@@ -52,7 +49,7 @@ export default function SocialBar() {
 
   return (
     <aside
-      className="fixed right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2.5"
+      className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2 lg:flex"
       aria-label="Social media links"
     >
       {socialLinks.map((link) => (
@@ -66,10 +63,9 @@ export default function SocialBar() {
           className={`
             ${link.bgClass}
             flex items-center justify-center
-            w-11 h-11 rounded-2xl text-white
-            shadow-lg hover:shadow-xl
-            transition-all duration-200
-            hover:scale-110 active:scale-95
+            w-10 h-10 rounded-full text-white
+            shadow-card transition-transform duration-200
+            hover:-translate-x-0.5
           `}
         >
           {link.icon}

@@ -125,27 +125,23 @@ export default async function HomePage() {
         <ProductGrid
           products={products}
           category="toys"
-          title="Toys & Figurines"
-          subtitle="Bring your imagination to life with our whimsical 3D printed toys."
-          emoji="🎮"
+          title="Toys & figures"
+          subtitle="Castles, dragons and rockets for play or for the shelf."
         />
 
-        <div className="bg-white">
-          <ProductGrid
-            products={products}
-            category="decor"
-            title="Home Décor"
-            subtitle="Elevate your space with unique geometric and artistic pieces."
-            emoji="🏺"
-          />
-        </div>
+        <ProductGrid
+          tone="bed"
+          products={products}
+          category="decor"
+          title="Home décor"
+          subtitle="Geometric vases, planters and wall pieces for shelves and desks."
+        />
 
         <ProductGrid
           products={products}
           category="entertainment"
-          title="Entertainment"
-          subtitle="Level up your game night with dice towers, minis, and more."
-          emoji="🎲"
+          title="Tabletop & games"
+          subtitle="Dice towers, miniatures and dungeon tiles for game night."
         />
 
         <AboutSection />

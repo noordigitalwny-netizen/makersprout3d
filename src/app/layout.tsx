@@ -1,6 +1,28 @@
 // src/app/layout.tsx
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+// Self-hosted variable fonts (SIL OFL, see ./fonts/OFL-LICENSES.txt)
+const display = localFont({
+  src: "./fonts/BricolageGrotesque-latin.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+});
+
+const body = localFont({
+  src: "./fonts/Figtree-latin.woff2",
+  variable: "--font-figtree",
+  weight: "300 900",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://makersprout3d.vercel.app'),
@@ -57,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="antialiased">
         {children}
       </body>

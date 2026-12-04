@@ -1,98 +1,57 @@
 // src/components/storefront/ProductCard.tsx
 'use client';
 import Image from 'next/image';
-import { ShoppingCart, Tag, Star } from 'lucide-react';
 import type { Product } from '@/types/database';
+import { productImage } from '@/lib/productImage';
 
 interface ProductCardProps {
   product: Product;
   onSelect: (product: Product) => void;
 }
 
-const categoryColors: Record<string, string> = {
-  toys: 'bg-primary-100 text-primary-700',
-  decor: 'bg-amber-100 text-amber-700',
-  entertainment: 'bg-secondary-100 text-secondary-700',
-};
-
 export default function ProductCard({ product, onSelect }: ProductCardProps) {
-  const placeholderMap: Record<string, string> = {
-    toys: '/product-toys.jpg',
-    decor: '/product-decor.jpg',
-    entertainment: '/product-entertainment.jpg',
-  };
-
-  const imageSrc = product.image_url || placeholderMap[product.category] || '/hero-banner.jpg';
+  const lowStock = product.is_available && product.stock_quantity > 0 && product.stock_quantity <= 5;
 
   return (
-    <article
-      className="product-card bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover border border-gray-100 cursor-pointer group"
+    <button
+      type="button"
       onClick={() => onSelect(product)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && onSelect(product)}
-      aria-label={`View details for ${product.name}`}
+      className="group flex h-full w-full flex-col text-left"
+      aria-label={`${product.name}, $${product.price.toFixed(2)}. View details`}
     >
-      {/* Image */}
-      <div className="relative aspect-square overflow-hidden bg-gray-50">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-bed">
         <Image
-          src={imageSrc}
-          alt={product.name}
+          src={productImage(product)}
+          alt=""
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className={`object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+            product.is_available ? '' : 'opacity-50 grayscale'
+          }`}
         />
-        {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-          {product.is_featured && (
-            <span className="inline-flex items-center gap-1 gradient-badge-green text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
-              <Star className="w-3 h-3 fill-white" />
-              Featured
-            </span>
-          )}
-          {!product.is_available && (
-            <span className="bg-gray-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">
-              Sold Out
-            </span>
-          )}
-        </div>
-        {/* Category badge */}
-        <span className={`absolute top-3 right-3 text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${categoryColors[product.category] ?? 'bg-gray-100 text-gray-700'}`}>
-          {product.category}
-        </span>
+        {product.is_featured && product.is_available && (
+          <span className="absolute top-2 left-2 rounded-full bg-butter px-2.5 py-1 text-xs font-bold text-ink">
+            Featured
+          </span>
+        )}
+        {!product.is_available && (
+          <span className="absolute top-2 left-2 rounded-full bg-ink px-2.5 py-1 text-xs font-bold text-white">
+            Sold out
+          </span>
+        )}
       </div>
 
-      {/* Content */}
-      <div className="p-4">
-        <h3 className="font-display text-base font-bold text-gray-900 mb-1 line-clamp-1">
+      <div className="flex flex-1 flex-col pt-3">
+        <h3 className="line-clamp-2 text-[0.95rem] leading-snug font-semibold text-ink sm:text-base">
           {product.name}
         </h3>
-        <p className="text-sm text-gray-500 line-clamp-2 mb-3 leading-relaxed">
-          {product.description}
+        <p className="mt-1 font-display text-lg font-extrabold text-ink">
+          ${product.price.toFixed(2)}
         </p>
-
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="font-display text-xl font-extrabold text-primary-600">
-              ${product.price.toFixed(2)}
-            </p>
-            {product.stock_quantity > 0 && product.stock_quantity <= 5 && (
-              <p className="text-xs text-secondary-500 font-medium flex items-center gap-1">
-                <Tag className="w-3 h-3" />
-                Only {product.stock_quantity} left!
-              </p>
-            )}
-          </div>
-          <button
-            onClick={(e) => { e.stopPropagation(); onSelect(product); }}
-            disabled={!product.is_available}
-            className="flex items-center gap-1.5 bg-primary-500 hover:bg-primary-600 disabled:bg-gray-300 text-white text-sm font-semibold px-3 py-2 rounded-xl transition-all active:scale-95 disabled:cursor-not-allowed whitespace-nowrap"
-          >
-            <ShoppingCart className="w-4 h-4" />
-            <span className="hidden sm:inline">Details</span>
-          </button>
-        </div>
+        {lowStock && (
+          <p className="text-xs font-semibold text-coral-ink">Only {product.stock_quantity} left</p>
+        )}
       </div>
-    </article>
+    </button>
   );
 }

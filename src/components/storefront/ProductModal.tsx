@@ -2,18 +2,19 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { X, ShoppingBag, ExternalLink, Package, Star } from 'lucide-react';
+import { X, ShoppingBag, MessageCircle } from 'lucide-react';
 import type { Product } from '@/types/database';
+import { productImage } from '@/lib/productImage';
 
 interface ProductModalProps {
   product: Product | null;
   onClose: () => void;
 }
 
-const categoryColors: Record<string, string> = {
-  toys: 'text-primary-600 bg-primary-50',
-  decor: 'text-amber-600 bg-amber-50',
-  entertainment: 'text-secondary-600 bg-secondary-50',
+const categoryLabel: Record<string, string> = {
+  toys: 'Toys',
+  decor: 'Decor',
+  entertainment: 'Games',
 };
 
 export default function ProductModal({ product, onClose }: ProductModalProps) {
@@ -22,12 +23,8 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-
-    if (product) {
-      dialog.showModal();
-    } else {
-      dialog.close();
-    }
+    if (product && !dialog.open) dialog.showModal();
+    if (!product && dialog.open) dialog.close();
   }, [product]);
 
   useEffect(() => {
@@ -38,123 +35,100 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
     return () => dialog.removeEventListener('close', handleClose);
   }, [onClose]);
 
-  const placeholderMap: Record<string, string> = {
-    toys: '/product-toys.jpg',
-    decor: '/product-decor.jpg',
-    entertainment: '/product-entertainment.jpg',
+  // A tap on the dimmed backdrop lands on the <dialog> itself
+  const onBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
+    if (e.target === e.currentTarget) dialogRef.current?.close();
   };
 
-  if (!product) return <dialog ref={dialogRef} className="hidden" aria-hidden="true" />;
-
-  const imageSrc = product.image_url || placeholderMap[product.category] || '/hero-banner.jpg';
-
-  const etsySearchUrl = `https://www.etsy.com/shop/MakerSprout3D?search_query=${encodeURIComponent(product.name)}`;
+  const etsyUrl = product
+    ? `https://www.etsy.com/shop/MakerSprout3D?search_query=${encodeURIComponent(product.name)}`
+    : '#';
 
   return (
     <dialog
       ref={dialogRef}
-      id="product-detail-modal"
-      className="w-full max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl p-0 animate-scale-in"
+      onClick={onBackdropClick}
       aria-labelledby="modal-product-name"
-      aria-describedby="modal-product-description"
+      className="m-0 mt-auto w-full sm:m-auto sm:w-[min(36rem,calc(100%-2rem))]"
     >
-      <div className="bg-white max-h-[90svh] overflow-y-auto">
-        {/* Header image */}
-        <div className="relative aspect-video w-full bg-gray-100">
-          <Image
-            src={imageSrc}
-            alt={product.name}
-            fill
-            priority
-            className="object-cover"
-            sizes="(max-width: 672px) 100vw, 672px"
-          />
-          {/* Close button */}
-          <button
-            id="modal-close-btn"
-            onClick={onClose}
-            className="absolute top-4 right-4 glass w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors"
-            aria-label="Close product details"
-          >
-            <X className="w-5 h-5 text-gray-700" />
-          </button>
-          {product.is_featured && (
-            <div className="absolute bottom-4 left-4 flex items-center gap-1.5 gradient-badge-green text-white text-sm font-bold px-3 py-1.5 rounded-full shadow">
-              <Star className="w-4 h-4 fill-white" />
-              Featured Product
-            </div>
-          )}
-        </div>
-
-        {/* Content */}
-        <div className="p-6 sm:p-8">
-          {/* Category & availability */}
-          <div className="flex items-center gap-2 mb-3">
-            <span className={`capitalize text-xs font-bold px-3 py-1 rounded-full ${categoryColors[product.category] ?? 'bg-gray-100 text-gray-600'}`}>
-              {product.category}
-            </span>
-            <span className={`text-xs font-bold px-3 py-1 rounded-full ${product.is_available ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-              {product.is_available ? '✓ In Stock' : '✗ Unavailable'}
-            </span>
+      {product && (
+        <div className="animate-sheet flex max-h-[92svh] flex-col overflow-hidden rounded-t-[1.75rem] bg-white sm:animate-fade-in sm:rounded-[1.75rem]">
+          {/* Grab handle (mobile) */}
+          <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
+            <span className="h-1.5 w-10 rounded-full bg-line" />
           </div>
 
-          {/* Name & price */}
-          <h2
-            id="modal-product-name"
-            className="font-display text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2"
-          >
-            {product.name}
-          </h2>
-          <p className="font-display text-3xl font-extrabold text-primary-600 mb-4">
-            ${product.price.toFixed(2)}
-          </p>
-
-          {/* Description */}
-          <p
-            id="modal-product-description"
-            className="text-gray-600 leading-relaxed mb-6"
-          >
-            {product.description}
-          </p>
-
-          {/* Stock info */}
-          {product.stock_quantity > 0 && (
-            <div className="flex items-center gap-2 text-sm text-gray-600 mb-6 bg-gray-50 rounded-xl px-4 py-3">
-              <Package className="w-4 h-4 text-gray-400 flex-shrink-0" />
-              <span>
-                {product.stock_quantity <= 5
-                  ? <strong className="text-secondary-600">{product.stock_quantity} remaining — order soon!</strong>
-                  : <span><strong>{product.stock_quantity}</strong> available</span>
-                }
-              </span>
+          <div className="overflow-y-auto overscroll-contain">
+            <div className="relative mx-3 mt-2 aspect-[4/3] overflow-hidden rounded-2xl bg-bed sm:mx-4 sm:mt-4">
+              <Image
+                src={productImage(product)}
+                alt={product.name}
+                fill
+                sizes="(max-width: 640px) 100vw, 576px"
+                className="object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-ink shadow-card"
+                aria-label="Close"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
-          )}
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a
-              href={etsySearchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              id="modal-buy-on-etsy-btn"
-              className="flex-1 flex items-center justify-center gap-2 bg-[#F56400] hover:bg-[#d95600] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all hover:shadow-xl active:scale-95"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              Buy on Etsy
-            </a>
+            <div className="px-5 pt-5 pb-4 sm:px-6">
+              <p className="text-sm font-semibold text-sprout">
+                {categoryLabel[product.category] ?? product.category}
+              </p>
+              <h2
+                id="modal-product-name"
+                className="mt-1 font-display text-2xl font-extrabold text-ink sm:text-3xl"
+              >
+                {product.name}
+              </h2>
+              <p className="mt-2 font-display text-2xl font-extrabold text-ink">
+                ${product.price.toFixed(2)}
+              </p>
+
+              <p className="mt-4 leading-relaxed text-ink-soft">{product.description}</p>
+
+              <p className="mt-4 text-sm font-semibold">
+                {!product.is_available ? (
+                  <span className="text-ink-soft">Sold out right now. Message us to ask about a reprint.</span>
+                ) : product.stock_quantity > 0 && product.stock_quantity <= 5 ? (
+                  <span className="text-coral-ink">Only {product.stock_quantity} left</span>
+                ) : (
+                  <span className="text-sprout">In stock</span>
+                )}
+              </p>
+            </div>
+          </div>
+
+          {/* Actions stay visible at the bottom of the sheet */}
+          <div className="flex gap-3 border-t border-line bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-5">
             <a
               href="https://www.facebook.com/MakerSprout3D"
               target="_blank"
               rel="noopener noreferrer"
-              id="modal-contact-btn"
-              className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-800 font-semibold px-6 py-3.5 rounded-2xl border-2 border-gray-200 hover:border-primary-300 transition-all active:scale-95"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-ink px-4 font-bold text-ink hover:bg-bed"
+              aria-label="Message us on Facebook"
             >
-              <ExternalLink className="w-4 h-4" />
-              Contact Us
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <span className="hidden sm:inline">Message us</span>
+            </a>
+            <a
+              href={etsyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-sprout px-5 font-bold text-white hover:bg-sprout-dark active:scale-[0.98]"
+            >
+              <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+              {product.is_available ? 'Buy on Etsy' : 'See it on Etsy'}
             </a>
           </div>
         </div>
-      </div>
+      )}
     </dialog>
   );
 }

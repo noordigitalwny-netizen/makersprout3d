@@ -2,57 +2,61 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, ShoppingBag, Leaf } from 'lucide-react';
+import { Menu, X, ShoppingBag } from 'lucide-react';
+import SproutMark from './SproutMark';
 
-const navLinks = [
-  { href: '#hero',          label: 'Home' },
-  { href: '#toys',          label: 'Toys' },
-  { href: '#decor',         label: 'Decor' },
-  { href: '#entertainment', label: 'Entertainment' },
-  { href: '#about',         label: 'About' },
+const sectionLinks = [
+  { href: '#toys', label: 'Toys' },
+  { href: '#decor', label: 'Decor' },
+  { href: '#entertainment', label: 'Games' },
+  { href: '#about', label: 'How we make them' },
 ];
+
+const ETSY_URL = 'https://www.etsy.com/shop/MakerSprout3D';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Close the menu with Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'glass shadow-md py-3'
-          : 'bg-transparent py-5'
+      className={`sticky top-0 z-50 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 transition-shadow ${
+        scrolled ? 'shadow-[0_1px_0_var(--color-line)]' : ''
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 group"
-          aria-label="MakerSprout3D home"
-        >
-          <div className="w-9 h-9 rounded-xl gradient-badge-green flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
-            <Leaf className="w-5 h-5 text-white" />
-          </div>
-          <span className="font-display text-xl font-bold text-gray-900">
-            Maker<span className="text-primary-500">Sprout</span>
-            <span className="text-secondary-500">3D</span>
+      <nav
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6"
+        aria-label="Main"
+      >
+        <Link href="/" className="flex items-center gap-2" aria-label="MakerSprout3D home">
+          <SproutMark className="h-8 w-8" />
+          <span className="font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+            MakerSprout<span className="text-coral">3D</span>
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-1" role="list">
-          {navLinks.map((link) => (
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-1 md:flex">
+          {sectionLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                className="rounded-full px-4 py-2 text-sm font-semibold text-ink-soft transition-colors hover:bg-bed hover:text-ink"
               >
                 {link.label}
               </a>
@@ -60,58 +64,60 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="https://www.etsy.com/shop/MakerSprout3D"
+        <div className="flex items-center gap-1.5">
+          <a
+            href={ETSY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all hover:shadow-lg hover:shadow-primary-200 active:scale-95"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-sprout px-4 text-sm font-bold text-white transition-colors hover:bg-sprout-dark active:scale-[0.97]"
           >
-            <ShoppingBag className="w-4 h-4" />
-            Shop on Etsy
-          </Link>
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <span>Etsy shop</span>
+          </a>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-bed md:hidden"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          id="mobile-menu-toggle"
-          className="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-expanded={mobileOpen}
-          aria-label="Toggle navigation menu"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
       </nav>
 
+      {/* Mobile category tabs: always visible, scroll sideways if needed */}
+      <div className="border-t border-line md:hidden">
+        <ul className="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-2">
+          {sectionLinks.slice(0, 3).map((link) => (
+            <li key={link.href} className="shrink-0">
+              <a
+                href={link.href}
+                className="inline-flex h-9 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink active:bg-bed"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden glass border-t border-gray-200 animate-fade-in">
-          <ul className="px-4 py-3 flex flex-col gap-1" role="list">
-            {navLinks.map((link) => (
-              <li key={link.href}>
+      {menuOpen && (
+        <div id="mobile-menu" className="animate-fade-in border-t border-line bg-white md:hidden">
+          <ul className="flex flex-col px-4 py-2">
+            {sectionLinks.map((link) => (
+              <li key={link.href} className="border-b border-line last:border-0">
                 <a
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-12 items-center text-base font-semibold text-ink"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
-            <li className="pt-2 border-t border-gray-100">
-              <Link
-                href="https://www.etsy.com/shop/MakerSprout3D"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full bg-primary-500 text-white text-sm font-semibold px-4 py-3 rounded-xl"
-                onClick={() => setMobileOpen(false)}
-              >
-                <ShoppingBag className="w-4 h-4" />
-                Shop on Etsy
-              </Link>
-            </li>
           </ul>
         </div>
       )}
